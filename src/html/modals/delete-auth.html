@@ -1,0 +1,27 @@
+<!-- ユーザー削除ロック：認証モーダル -->
+<div class="modal-overlay" id="delete-auth-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="cancelDeleteAuth()" aria-label="閉じる">✕</button>
+    <div class="modal-title">🔒 削除の確認</div>
+    <div id="delete-auth-target" style="font-size:13px;color:var(--text-dim);margin-bottom:12px;"></div>
+
+    <!-- 生体認証 -->
+    <div id="delete-auth-bio" style="display:none;">
+      <p style="font-size:13px;color:var(--text-dim);margin-bottom:12px;">端末の生体認証で本人確認します。</p>
+      <button class="btn btn-primary" onclick="runDeleteAuthBiometric()">🔓 生体認証で確認</button>
+    </div>
+
+    <!-- パスワード（Chrome の「パスワードを保存しますか」を出さないため
+         form + username/current-password のログインフォーム構造を使わない -->
+    <div id="delete-auth-form" style="display:none;">
+      <div class="modal-label">削除用パスワード</div>
+      <input type="password" id="delete-auth-password" name="delete-auth-pin"
+             autocomplete="off" placeholder="パスワードを入力"
+             enterkeyhint="done" aria-label="削除用パスワード">
+      <button type="button" class="btn btn-primary" onclick="submitDeleteAuthPassword()">確認して削除</button>
+    </div>
+
+    <div id="delete-auth-msg" style="font-size:12px;min-height:16px;margin-top:8px;"></div>
+    <button class="btn btn-secondary" onclick="cancelDeleteAuth()">キャンセル</button>
+  </div>
+</div>

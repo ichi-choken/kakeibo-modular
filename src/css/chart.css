@@ -1,0 +1,105 @@
+/* グラフの切り替え・カテゴリ追跡 */
+/* グラフ切り替えトグル */
+.chart-type-toggle {
+  display: flex;
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+.chart-type-btn {
+  flex: 1;
+  padding: 7px;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chart-type-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.chart-section {
+  padding: 0 16px 16px;
+}
+.chart-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  margin-top: 16px;
+}
+.chart-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+.chart-back-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  display: none;
+}
+.chart-back-btn.visible { display: block; }
+/* カテゴリ追跡：単価推移トグル（見出し右端） */
+.track-unit-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.track-unit-knob {
+  width: 22px; height: 12px; border-radius: 6px;
+  background: var(--surface2); border: 1px solid var(--border);
+  position: relative; transition: background 0.15s;
+}
+.track-unit-knob::after {
+  content: ''; position: absolute; top: 1px; left: 1px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--text-dim); transition: transform 0.15s;
+}
+.track-unit-toggle.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.track-unit-toggle.active .track-unit-knob { background: var(--accent); }
+.track-unit-toggle.active .track-unit-knob::after { transform: translateX(10px); background: var(--surface); }
+.chart-back-btn:hover { border-color: var(--accent); color: var(--accent); }
+#stats-track-section { scroll-margin-top: 12px; }
+.chart-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.chart-container {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.stats-empty {
+  text-align: center;
+  padding: 60px 16px;
+  color: var(--text-dim);
+  font-size: 14px;
+}

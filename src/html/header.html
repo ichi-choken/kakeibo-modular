@@ -1,0 +1,26 @@
+<!-- カメラ起動時ユーザー名トースト -->
+<div id="user-toast"></div>
+
+<!-- 自動保存カウントダウントースト（タップで停止） -->
+<div id="autosave-toast" onclick="stopAutoSaveByUser()"></div>
+
+<!-- 初期セットアップ案内トースト（ユーザー追加 / APIキー保存の促し） -->
+<div id="onboard-toast"></div>
+
+<!-- ヘッダー -->
+<div class="header">
+  <h1>家計簿</h1>
+  <div class="header-center">
+    <button class="user-btn" onclick="openUserModalWithHistory()">
+      <span class="user-icon">👤</span>
+      <span id="current-user-label">未選択</span>
+    </button>
+  </div>
+  <div class="header-right">
+    <span id="build-label" class="build-label"></span>
+    <button class="settings-btn" onclick="openSettingsWithHistory()">⚙ 設定</button>
+  </div>
+</div>
+
+<!-- データ保全バナー（永続化未許可 / バックアップ未実施の警告） -->
+<div id="data-safety-banner" style="display:none; margin:8px 12px 0; padding:10px 12px; border-radius:8px; font-size:12px; line-height:1.6; background:var(--surface2); border:1px solid var(--danger); color:var(--text);"></div>

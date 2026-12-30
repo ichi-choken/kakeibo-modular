@@ -1,0 +1,26 @@
+<!-- ユーザーモーダル -->
+<div class="modal-overlay" id="user-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('user-modal')" aria-label="閉じる">✕</button>
+    <div class="modal-title">👤 ユーザー切り替え</div>
+    <ul class="user-list" id="user-list"></ul>
+    <div style="border-top:1px solid var(--border); padding-top:12px;">
+      <div class="modal-label">新しいユーザーを追加</div>
+      <div class="user-add-row">
+        <input type="text" id="new-user-input" placeholder="ユーザー名" maxlength="20">
+        <button class="btn-sm" onclick="addUser()">追加</button>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border); margin:12px 0;"></div>
+    <div class="modal-label">データのバックアップ</div>
+    <div id="export-status" style="font-size:12px; color:var(--text-dim); margin-bottom:8px;"></div>
+    <button class="btn btn-primary" id="share-export-btn" onclick="shareExportData()" style="display:none;">📨 共有（Claude・Driveへ直接送る）</button>
+    <button class="btn btn-secondary" onclick="exportData()">📤 エクスポート（JSON保存）</button>
+    <label style="display:block; position:relative; width:100%; margin-top:8px;">
+      <input type="file" accept=".json" id="import-file-input" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;">
+      <div class="btn btn-secondary" style="margin-top:0; text-align:center; pointer-events:none;">📥 インポート（JSONから復元）</div>
+    </label>
+    <button type="button" id="wipe-data-btn" class="btn btn-secondary" style="margin-top:12px; border-color:var(--danger); color:var(--danger);" onclick="wipeCurrentUserData()">🗑 データ全消去</button>
+    <button class="btn btn-secondary" style="margin-top:12px;" onclick="closeModal('user-modal')">閉じる</button>
+  </div>
+</div>

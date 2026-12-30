@@ -1,0 +1,60 @@
+/* 設定画面・カテゴリ編集 */
+/* 設定モーダル */
+#settings-modal {
+  align-items: flex-start;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+#settings-modal .modal {
+  margin: 16px auto;
+}
+
+/* タグの✕・✏️ボタンホバー */
+#cat-editor-list button:hover {
+  opacity: 0.75;
+}
+
+/* select要素スタイル統一（モーダル内） */
+.modal select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  display: block;
+  margin-bottom: 4px;
+}
+.modal select:focus { border-color: var(--accent); }
+
+/* 商品編集モーダルの金額・個数（number）入力：text入力と同じ見た目にし、列幅に収める */
+#item-edit-modal input[type="number"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Space Mono', monospace;
+  outline: none;
+  margin-bottom: 4px;
+}
+#item-edit-modal input[type="number"]:focus { border-color: var(--accent); }
+
+/* 大カテゴリselectはアクセントボーダーで区別 */
+#edit-item-large-cat { border-color: var(--accent) !important; }
+
+/* カテゴリ編集アコーディオン：ヘッダーホバー */
+.middle-card [role="button"]:hover { background: var(--surface) !important; }
+.middle-card [role="button"]:active { opacity: 0.85; }

@@ -1,0 +1,14 @@
+<!-- データ全消去：確認モーダル -->
+<div class="modal-overlay" id="wipe-confirm-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="_finishWipeConfirm(false)" aria-label="閉じる">✕</button>
+    <div class="modal-title" style="color:var(--danger);">⚠ データ全消去</div>
+    <p id="wipe-confirm-text" style="font-size:15px;font-weight:700;margin-bottom:8px;"></p>
+    <p style="font-size:12px;color:var(--text-dim);margin-bottom:14px;">
+      このユーザーのレシート・収入の記録がすべて消え、元に戻せません。必要なら先にエクスポートしてください。<br>
+      （ユーザー自体と、カテゴリ・店の定義は残ります）
+    </p>
+    <button type="button" class="btn btn-primary" style="background:var(--danger);border-color:var(--danger);color:#fff;" onclick="_finishWipeConfirm(true)">消去する</button>
+    <button type="button" class="btn btn-secondary" onclick="_finishWipeConfirm(false)">キャンセル</button>
+  </div>
+</div>

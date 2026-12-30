@@ -1,0 +1,297 @@
+/* レシート詳細・編集・割り勘 */
+/* 編集・削除ボタン */
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.btn-edit {
+  flex: 1;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-edit:hover { border-color: var(--accent); color: var(--accent); }
+.btn-delete-receipt {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-delete-receipt:hover { background: color-mix(in srgb, var(--danger) 15%, var(--surface)); }
+.detail-item-row { position: relative; }
+.item-edit-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+.item-edit-btn:hover { color: var(--accent); }
+/* 外税の「税」行（表示専用・編集不可） */
+.tax-row .detail-item-name, .tax-row .item-name { color: var(--text-dim); }
+.tax-row-spacer { visibility: hidden; cursor: default; }
+.tax-row-spacer::before { content: '✏️'; }
+
+/* 編集モーダル */
+.modal-label { margin-top: 12px; }
+.modal-label:first-of-type { margin-top: 0; }
+.modal-row {
+  display: flex;
+  gap: 8px;
+}
+.modal-row input { flex: 1; }
+select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+select:focus { border-color: var(--accent); }
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  margin-top: 8px;
+}
+.btn-danger:hover { background: color-mix(in srgb, var(--danger) 15%, var(--surface)); }
+
+/* 詳細画面 */
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 57px;
+  background: var(--bg);
+  z-index: 90;
+}
+.back-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.back-btn:hover { border-color: var(--accent); color: var(--accent); }
+.detail-title-block { flex: 1; min-width: 0; }
+.detail-store {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.detail-date { font-size: 12px; color: var(--text-dim); }
+.detail-total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.detail-total-amount {
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  color: var(--accent);
+  /* 内訳（支出 − 収入）を下に添えても金額が欠けないよう縦に並べる */
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+/* 詳細：既存のレシートに商品を追加するボタン */
+.detail-add-item-btn {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 4px 16px 16px;
+  padding: 10px;
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+/* 追加タブ：既存のレシートへ追加中の表示 */
+#manual-edit-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(200,255,87,0.07);
+  font-size: 12px;
+  color: var(--text);
+}
+body.theme-light #manual-edit-banner { background: #eef6f1; }
+#manual-edit-banner .meb-text { flex: 1; min-width: 0; word-break: break-all; }
+#manual-edit-banner button {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.detail-items { padding: 12px 16px; }
+.detail-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.detail-item-row:last-child { border-bottom: none; }
+.detail-item-left { flex: 1; min-width: 0; }
+.detail-item-name {
+  font-size: 14px;
+  margin-bottom: 3px;
+  word-break: break-all;
+}
+.detail-item-cat {
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--surface2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  white-space: normal;
+  word-break: break-all;
+  line-height: 1.4;
+}
+.detail-item-price {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.detail-item-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.detail-item-split {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* 割り勘バー */
+.split-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.split-bar-label { color: var(--text-dim); flex-shrink: 0; }
+/* 店舗選択欄の右端「追加」ボタン */
+.store-add-inline-btn {
+  flex-shrink: 0;
+  margin: 4px 6px 4px 0;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+/* 手入力フォーム内の割り勘（カードの中なので枠・背景なし） */
+.split-bar.manual-split-bar { padding: 4px 0 10px; background: none; border-bottom: none; flex-wrap: wrap; }
+.manual-split-share { margin-left: auto; font-size: 12px; color: var(--text-dim); font-family: 'Space Mono', monospace; }
+.split-toggle {
+  width: 36px; height: 20px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.split-toggle.on { background: var(--accent); border-color: var(--accent); }
+.split-toggle::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  background: var(--bg);
+  border-radius: 50%;
+  top: 2px; left: 2px;
+  transition: left 0.2s;
+}
+.split-toggle.on::after { left: 18px; }
+.split-count-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.split-count-wrap.hidden { display: none; }
+.split-count-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.split-count-btn:hover { border-color: var(--accent); color: var(--accent); }
+.split-count-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  min-width: 24px;
+  text-align: center;
+}
+.split-count-unit { font-size: 12px; color: var(--text-dim); }
+
+/* 長押しで連続実行するボタン：長押しメニュー・文字選択・ダブルタップ拡大を抑止 */
+[data-hold-repeat] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}

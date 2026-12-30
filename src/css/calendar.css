@@ -1,0 +1,167 @@
+/* カレンダー */
+/* カレンダービュー */
+.history-view-toggle {
+  display: flex;
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+.view-toggle-btn {
+  flex: 1;
+  padding: 7px 4px;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.view-toggle-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-nav-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cal-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cal-month-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 8px;
+}
+/* 左右スワイプで月を移動したときの切り替えアニメーション */
+@keyframes cal-slide-from-right { from { transform: translateX(28px); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes cal-slide-from-left  { from { transform: translateX(-28px); opacity: .3; } to { transform: none; opacity: 1; } }
+.cal-grid.cal-anim-next { animation: cal-slide-from-right .18s ease-out; }
+.cal-grid.cal-anim-prev { animation: cal-slide-from-left .18s ease-out; }
+.cal-dow {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 4px 0;
+}
+.cal-dow.sun { color: #ff6b6b; }
+.cal-dow.sat { color: #6b9fff; }
+.cal-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 52px;
+  padding: 4px 3px 3px;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.cal-cell.has-data { cursor: pointer; border-color: #444; }
+.cal-cell.has-data:active { background: var(--surface2); }
+.cal-cell.today { border-color: var(--accent); }
+/* 選択中の日付（今日の枠色とは別色で目立たせる） */
+.cal-cell.selected {
+  border-color: #4fc3f7;
+  box-shadow: inset 0 0 0 1px #4fc3f7;
+  background: rgba(79,195,247,0.12);
+}
+body.theme-light .cal-cell.selected {
+  border-color: #0288d1;
+  box-shadow: inset 0 0 0 1px #0288d1;
+  background: rgba(2,136,209,0.10);
+}
+.cal-cell.empty { background: transparent; border-color: transparent; }
+/* 商品名検索中：該当する日を強調し、該当しない日は薄くする */
+.cal-cell.search-hit { background: rgba(200,255,87,0.16); border-color: var(--accent); }
+body.theme-light .cal-cell.search-hit { background: #e8f4ef; }
+.cal-cell.search-miss { opacity: .35; }
+.cal-day-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+  line-height: 1;
+  margin-bottom: 3px;
+  align-self: flex-start;
+  padding-left: 1px;
+}
+.cal-cell.today .cal-day-num { color: var(--accent); font-weight: 700; }
+.cal-day-num.sun { color: #ff6b6b; }
+.cal-day-num.sat { color: #6b9fff; }
+.cal-dot-row {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+.cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+.cal-amount {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.2;
+}
+.cal-day-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.cal-day-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cal-day-panel-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}

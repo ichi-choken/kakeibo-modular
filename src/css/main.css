@@ -1,0 +1,22 @@
+/* 読み込み順がそのまま優先順位になる。追加するときは関係の近いファイルに書き，順番は変えない */
+@import './theme.css';
+@import './toast.css';
+@import './header.css';
+@import './components.css';
+@import './upload.css';
+@import './receipt-list.css';
+@import './modal.css';
+@import './tabs.css';
+@import './history-search.css';
+@import './multi-scan.css';
+@import './receipt-detail.css';
+@import './stats.css';
+@import './busy.css';
+@import './switch.css';
+@import './chart.css';
+@import './recategorize.css';
+@import './settings.css';
+@import './users.css';
+@import './manual-entry.css';
+@import './calendar.css';
+@import './notice.css';

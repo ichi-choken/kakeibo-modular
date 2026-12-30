@@ -1,0 +1,204 @@
+<!-- 集計タブ -->
+<div id="tab-stats" class="tab-content">
+  <!-- 収支サマリーバー -->
+  <div class="balance-bar">
+    <div class="balance-card">
+      <div class="balance-label">💸 支出</div>
+      <div class="balance-value expense" id="balance-expense">¥—</div>
+    </div>
+    <div class="balance-card">
+      <div class="balance-label">💰 収入</div>
+      <div class="balance-value income" id="balance-income">¥—</div>
+    </div>
+    <div class="balance-card">
+      <div class="balance-label">収支</div>
+      <div class="balance-value" id="balance-net">¥—</div>
+    </div>
+  </div>
+  <div class="stat-type-bar">
+    <button class="stat-type-btn active-expense" id="stat-type-expense" onclick="setStatType('expense')">💸 支出</button>
+    <button class="stat-type-btn" id="stat-type-income" onclick="setStatType('income')">💰 収入</button>
+  </div>
+  <div class="group-mode-bar">
+    <button class="group-mode-btn active" id="group-mode-category" onclick="setGroupMode('category')">📊 カテゴリ別</button>
+    <button class="group-mode-btn" id="group-mode-store" onclick="setGroupMode('store')">🏪 店別</button>
+    <button class="group-mode-btn" id="group-mode-track" onclick="setGroupMode('track')">📈 カテゴリ追跡</button>
+  </div>
+  <div class="period-selector-wrap">
+    <button class="period-nav-btn" id="period-prev" onclick="shiftPeriod(-1)" title="前へ">‹</button>
+    <div class="period-selector">
+      <button class="period-btn active" onclick="jumpToCurrentMonth()" id="period-yearmonth">月</button>
+      <button class="period-btn" onclick="jumpToCurrentWeek()" id="period-week">今週</button>
+      <button class="period-btn" onclick="jumpToCurrentYear()" id="period-yearly">年間</button>
+      <button class="period-btn" onclick="openCustomPeriodModal()" id="period-custom">カスタム</button>
+      <button class="period-btn" onclick="setPeriod('all')" id="period-all">全期間</button>
+    </div>
+    <button class="period-nav-btn" id="period-next" onclick="shiftPeriod(1)" title="次へ">›</button>
+  </div>
+
+  <!-- 年月選択モーダル -->
+  <div class="modal-overlay" id="yearmonth-modal">
+    <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('yearmonth-modal')" aria-label="閉じる">✕</button>
+      <div class="modal-title">📅 月を選択</div>
+      <div class="modal-label">年</div>
+      <select id="ym-year"></select>
+      <div class="modal-label">月</div>
+      <select id="ym-month">
+        <option value="1">1月</option><option value="2">2月</option>
+        <option value="3">3月</option><option value="4">4月</option>
+        <option value="5">5月</option><option value="6">6月</option>
+        <option value="7">7月</option><option value="8">8月</option>
+        <option value="9">9月</option><option value="10">10月</option>
+        <option value="11">11月</option><option value="12">12月</option>
+      </select>
+      <button class="btn btn-primary" onclick="applyYearMonth()">この月を表示</button>
+      <button class="btn btn-secondary" onclick="closeModal('yearmonth-modal')">キャンセル</button>
+    </div>
+  </div>
+
+  <!-- 年間選択モーダル -->
+  <div class="modal-overlay" id="yearly-modal">
+    <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('yearly-modal')" aria-label="閉じる">✕</button>
+      <div class="modal-title">📆 年を選択</div>
+      <div class="modal-label">年</div>
+      <select id="yearly-year"></select>
+      <button class="btn btn-primary" onclick="applyYearly()">この年を表示</button>
+      <button class="btn btn-secondary" onclick="closeModal('yearly-modal')">キャンセル</button>
+    </div>
+  </div>
+
+  <!-- カスタム期間モーダル -->
+  <div class="modal-overlay" id="custom-period-modal">
+    <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('custom-period-modal')" aria-label="閉じる">✕</button>
+      <div class="modal-title">🗓 期間を指定</div>
+      <div class="modal-label">開始日</div>
+      <input type="date" id="custom-from" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;color:var(--text);font-size:14px;outline:none;">
+      <div class="modal-label">終了日</div>
+      <input type="date" id="custom-to" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;color:var(--text);font-size:14px;outline:none;">
+      <button class="btn btn-primary" onclick="applyCustomPeriod()">この期間を表示</button>
+      <button class="btn btn-secondary" onclick="closeModal('custom-period-modal')">キャンセル</button>
+    </div>
+  </div>
+
+  <div class="stats-summary" id="stats-summary">
+    <div class="stats-summary-card">
+      <div class="stats-summary-label" id="stats-total-label">合計支出</div>
+      <div class="stats-summary-value" id="stats-total">¥—</div>
+    </div>
+    <div class="stats-summary-card">
+      <div class="stats-summary-label">レシート数</div>
+      <div class="stats-summary-value" id="stats-count">—</div>
+    </div>
+    <div class="stats-summary-card">
+      <div class="stats-summary-label">商品数</div>
+      <div class="stats-summary-value" id="stats-items">—</div>
+    </div>
+  </div>
+
+  <div class="chart-section" id="stats-chart-section">
+    <div class="chart-type-toggle">
+      <button class="chart-type-btn active" id="chart-type-pie" onclick="setChartType('pie')">🥧 円グラフ</button>
+      <button class="chart-type-btn" id="chart-type-bar" onclick="setChartType('bar')">📊 棒グラフ</button>
+    </div>
+    <div class="chart-header">
+      <div class="chart-title" id="chart-title">大カテゴリ別支出</div>
+      <button class="chart-back-btn" id="chart-back-btn" onclick="drillUp()">← 戻る</button>
+    </div>
+    <div class="chart-hint" id="chart-hint">タップすると小カテゴリを表示</div>
+    <div class="chart-container">
+      <canvas id="stats-chart"></canvas>
+    </div>
+  </div>
+
+  <div class="stats-empty" id="stats-empty" style="display:none;">
+    データがありません
+  </div>
+
+  <!-- カテゴリ追跡（追跡モード時のみ表示。折れ線グラフは段階3で実装） -->
+  <div class="chart-section" id="stats-track-section" style="display:none;">
+    <div class="chart-header">
+      <div class="chart-title" id="track-title" style="flex:1;min-width:0;">📈 カテゴリ追跡</div>
+      <button type="button" class="track-unit-toggle" id="track-parent-toggle" onclick="toggleTrackParent()"
+        aria-pressed="false" title="1つ上のカテゴリの折れ線も重ねて表示" style="display:none;">
+        <span class="track-unit-knob"></span>親カテゴリ
+      </button>
+      <button type="button" class="track-unit-toggle" id="track-unit-toggle" onclick="toggleTrackUnitPrice()"
+        aria-pressed="false" title="合計ではなく1個あたりの単価をプロット">
+        <span class="track-unit-knob"></span>単価推移
+      </button>
+    </div>
+    <div class="chart-hint" id="track-hint" style="display:block;">上のグラフからカテゴリを選ぶと、ここに期間内の推移を表示します</div>
+    <div class="chart-container" id="track-chart-container" style="display:none;height:240px;">
+      <canvas id="track-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- 年間月別グラフセクション -->
+  <div id="yearly-chart-section" style="display:none;">
+    <div class="chart-type-toggle">
+      <button class="chart-type-btn active" id="yearly-chart-type-bar" onclick="setYearlyChartType('bar')">📊 棒グラフ</button>
+      <button class="chart-type-btn" id="yearly-chart-type-line" onclick="setYearlyChartType('line')">📈 折れ線</button>
+    </div>
+    <div class="chart-header">
+      <div class="chart-title" id="yearly-chart-title">月別支出</div>
+    </div>
+    <div class="chart-container" style="height:260px;">
+      <canvas id="yearly-chart"></canvas>
+    </div>
+    <div id="yearly-month-detail" style="display:none; margin-top:8px;">
+      <div class="chart-header">
+        <div class="chart-title" id="yearly-detail-title"></div>
+        <button class="chart-back-btn visible" onclick="closeYearlyDetail()">← 戻る</button>
+      </div>
+      <div class="chart-container">
+        <canvas id="yearly-detail-chart"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="stats-empty" id="yearly-empty" style="display:none;">
+    データがありません
+  </div>
+
+  <!-- 小カテゴリ選択時のレシート一覧 -->
+  <div id="stats-receipt-list-section" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 16px;margin-bottom:8px;"><div class="section-title" id="stats-receipt-list-title" style="margin-bottom:0;"></div><div style="display:flex;align-items:center;gap:6px;margin-left:8px;"><button id="stats-list-recat-btn" class="recat-btn" title="表示中のレシートを一括再カテゴライズ" style="display:none;font-size:17px;" onclick="bulkRecatStatsList()"></button><div id="stats-receipt-list-total" style="font-family:'Space Mono',monospace;font-size:14px;color:var(--accent);white-space:nowrap;"></div></div></div>
+    <div style="padding: 0 16px 16px;">
+      <ul class="history-list" id="stats-receipt-list"></ul>
+    </div>
+  </div>
+
+  <!-- 集計タブ内詳細ビュー -->
+  <div id="stats-detail-view" style="display:none;">
+    <div class="detail-header">
+      <button class="back-btn" onclick="closeStatsDetail()">← 戻る</button>
+      <div class="detail-title-block">
+        <div class="detail-store" id="stats-detail-store">—</div>
+        <span id="stats-detail-store-brand" style="display:none;font-size:10px;color:var(--text-dim);background:var(--surface2);padding:1px 8px;border-radius:8px;margin-top:2px;"></span>
+        <div class="detail-date" id="stats-detail-date">—</div>
+      </div>
+    </div>
+    <div class="detail-total-bar">
+      <span>合計金額</span>
+      <span class="detail-total-amount" id="stats-detail-total">¥—</span>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-edit" onclick="openReceiptEditModal()">✏️ 店舗名・日付を編集</button>
+      <button class="btn-delete-receipt" onclick="deleteCurrentReceipt()">🗑 削除</button>
+    </div>
+    <div class="split-bar" id="split-bar-stats">
+      <span class="split-bar-label">割り勘</span>
+      <div class="split-toggle" id="split-toggle-stats" onclick="toggleSplit('stats')"></div>
+      <div class="split-count-wrap hidden" id="split-count-wrap-stats">
+        <button type="button" class="split-count-btn" data-hold-repeat onclick="changeSplitCount('stats', -1)">−</button>
+        <span class="split-count-val" id="split-count-val-stats">2</span>
+        <span class="split-count-unit">人</span>
+        <button type="button" class="split-count-btn" data-hold-repeat onclick="changeSplitCount('stats', +1)">＋</button>
+      </div>
+    </div>
+    <div class="detail-items" id="stats-detail-items"></div>
+    <button class="detail-add-item-btn" onclick="addItemsToCurrentReceipt()">＋ 商品を追加</button>
+  </div>
+</div>

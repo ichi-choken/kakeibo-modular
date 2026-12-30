@@ -1,0 +1,138 @@
+<!-- 設定モーダル -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="closeSettings()" aria-label="閉じる">✕</button>
+    <div class="modal-title">⚙ 設定</div>
+
+    <!-- APIキー未設定のときだけ表示する取得案内（openSettings / saveApiKey で切り替え） -->
+    <div id="api-key-get-box" class="api-key-get-box" style="display:none;">
+      <div class="api-key-get-head">🔑 Gemini APIキーが未設定です</div>
+      <div class="api-key-get-sub">レシートの読み取りに必要です。無料で取得できます。取得したキーを下の「Gemini API キー」欄に貼り付けて保存してください。</div>
+      <a class="api-key-get-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio でAPIキーを取得 ↗</a>
+      <div class="api-key-get-sub" style="margin:12px 0 6px;">キーを取得できない場合も、手入力なら使えます（カテゴリーは自分で選ぶか「その他」になります）。</div>
+      <button type="button" id="api-key-skip-btn" class="btn btn-secondary" onclick="skipApiKey()" style="margin:0;">APIキーなしで使う（手入力のみ）</button>
+    </div>
+
+    <div class="modal-label">テーマ</div>
+    <div style="display:flex;gap:8px;margin-bottom:4px;">
+      <button id="theme-btn-auto" onclick="setTheme('auto')"
+        style="flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);font-size:13px;font-family:inherit;cursor:pointer;">
+        🌓 自動
+      </button>
+      <button id="theme-btn-dark" onclick="setTheme('dark')"
+        style="flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);font-size:13px;font-family:inherit;cursor:pointer;">
+        🌙 ダーク
+      </button>
+      <button id="theme-btn-light" onclick="setTheme('light')"
+        style="flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);font-size:13px;font-family:inherit;cursor:pointer;">
+        ☀️ ライト
+      </button>
+    </div>
+    <div class="modal-label">Gemini API キー
+      <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="float:right;font-size:12px;color:var(--accent);text-decoration:none;">取得ページ ↗</a>
+    </div>
+    <input type="password" id="api-key-input" placeholder="AIza...">
+    <button class="btn btn-primary" onclick="saveApiKey()">APIキーを保存</button>
+
+    <div class="modal-label" style="margin-top:16px;">使用モデル</div>
+    <select id="gemini-model-select" onchange="saveGeminiModel()" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:10px 12px; color:var(--text); font-size:14px; font-family:'Space Mono',monospace; outline:none; appearance:none; cursor:pointer;">
+      <!-- 選択肢は GEMINI_MODELS から生成する -->
+    </select>
+    <div id="model-saved-msg" style="font-size:12px; color:var(--accent); margin-top:6px; min-height:16px;"></div>
+
+    <div class="modal-label" style="margin-top:16px;">商品カテゴリ管理</div>
+    <div id="category-status" style="font-size:12px; margin-bottom:8px; color:var(--text-dim);">読み込み中...</div>
+    <button class="btn btn-secondary" onclick="openLargeEditorFromSettings()">🗂 商品カテゴリを編集</button>
+
+    <div class="modal-label" style="margin-top:12px;">収入カテゴリ管理</div>
+    <div id="income-cat-status" style="font-size:12px; margin-bottom:8px; color:var(--text-dim);"></div>
+    <button class="btn btn-secondary" onclick="openIncomeCatEditorFromSettings()">💰 収入カテゴリを編集</button>
+
+    <div class="modal-label" style="margin-top:12px;">店カテゴリ管理</div>
+    <div id="store-def-status" style="font-size:12px; margin-bottom:8px; color:var(--text-dim);">読み込み中...</div>
+    <button class="btn btn-secondary" onclick="openStoreEditorFromSettings()">🏪 店カテゴリを編集</button>
+
+    <div class="modal-label" style="margin-top:12px;">ユーザー削除ロック</div>
+    <div id="delete-lock-status" style="font-size:12px; margin-bottom:8px; color:var(--text-dim);"></div>
+    <button class="btn btn-secondary" onclick="openDeleteLockModal()">🔒 削除ロックを設定</button>
+
+    <div class="modal-label" style="margin-top:16px;">動作設定</div>
+
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">解析後の自動保存</div>
+    <select id="pref-autosave" onchange="onPrefChange('autosaveSec', this.value)" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:9px 10px; color:var(--text); font-size:13px; font-family:inherit; outline:none; appearance:none; cursor:pointer; margin-bottom:10px;">
+      <option value="0">自動保存しない</option>
+      <option value="5">5秒後</option>
+      <option value="10">10秒後</option>
+      <option value="15">15秒後</option>
+      <option value="20">20秒後</option>
+      <option value="30">30秒後</option>
+      <option value="60">60秒後</option>
+    </select>
+
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">効果音</div>
+    <select id="pref-sound" onchange="onPrefChange('soundMode', this.value)" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:9px 10px; color:var(--text); font-size:13px; font-family:inherit; outline:none; appearance:none; cursor:pointer; margin-bottom:10px;">
+      <option value="all">すべて鳴らす</option>
+      <option value="save">保存・解析完了のみ（カウント音なし）</option>
+      <option value="off">鳴らさない</option>
+    </select>
+
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">効果音の音量</div>
+    <select id="pref-volume" onchange="onPrefChange('soundVolume', this.value)" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:9px 10px; color:var(--text); font-size:13px; font-family:inherit; outline:none; appearance:none; cursor:pointer; margin-bottom:10px;">
+      <option value="0.5">小</option>
+      <option value="1">標準</option>
+      <option value="1.6">大</option>
+    </select>
+
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">起動時に開くタブ</div>
+    <select id="pref-start-tab" onchange="onPrefChange('startTab', this.value)" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:9px 10px; color:var(--text); font-size:13px; font-family:inherit; outline:none; appearance:none; cursor:pointer; margin-bottom:10px;">
+      <option value="upload">📷 追加</option>
+      <option value="history">📋 履歴</option>
+      <option value="stats">📊 集計</option>
+    </select>
+
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">履歴の初期表示</div>
+    <select id="pref-history-view" onchange="onPrefChange('historyView', this.value)" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:9px 10px; color:var(--text); font-size:13px; font-family:inherit; outline:none; appearance:none; cursor:pointer; margin-bottom:10px;">
+      <option value="cal">📅 カレンダー</option>
+      <option value="list">☰ リスト</option>
+    </select>
+
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">レシート画像の選び方</div>
+    <select id="pref-camera" onchange="onPrefChange('cameraMode', this.value)" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:9px 10px; color:var(--text); font-size:13px; font-family:inherit; outline:none; appearance:none; cursor:pointer; margin-bottom:10px;">
+      <option value="camera">タップで撮影／長押しでファイル</option>
+      <option value="gallery">タップでファイル／長押しで撮影</option>
+    </select>
+
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px;">バックアップの催促</div>
+    <select id="pref-backup-days" onchange="onPrefChange('backupDays', this.value)" style="width:100%; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:9px 10px; color:var(--text); font-size:13px; font-family:inherit; outline:none; appearance:none; cursor:pointer; margin-bottom:10px;">
+      <option value="7">7日以上未実施で警告</option>
+      <option value="14">14日以上未実施で警告</option>
+      <option value="30">30日以上未実施で警告</option>
+      <option value="0">催促しない</option>
+    </select>
+
+    <label class="pref-switch-row" for="pref-manual-reset-cat">
+      <span class="pref-switch-text">追加毎にカテゴリ選択状態を初期化
+        <span class="pref-switch-sub">ON：手入力で商品を追加するたびにカテゴリを初期状態へ戻す／OFF：直前のカテゴリを引き継ぐ（日付・支出／収入はどちらでも引き継ぎ）</span>
+      </span>
+      <span class="pref-switch">
+        <input type="checkbox" id="pref-manual-reset-cat" onchange="onPrefChange('manualResetCat', this.checked)">
+        <span class="slider"></span>
+      </span>
+    </label>
+
+    <button class="btn btn-secondary" onclick="resetPrefs()">動作設定を初期値に戻す</button>
+
+    <div class="modal-label" style="margin-top:16px;">ご意見・不具合報告</div>
+    <div style="font-size:12px; line-height:1.6; margin-bottom:8px; color:var(--text-dim);">バグや改善してほしい点など、どんな内容でもお気軽にお送りください（匿名・Googleフォームが開きます）。</div>
+    <a class="btn btn-secondary feedback-link" href="https://forms.gle/epGvMj1cXzyCU6THA" target="_blank" rel="noopener noreferrer">💬 ご意見・不具合を報告する ↗</a>
+
+    <div class="modal-label" style="margin-top:16px;">バージョン</div>
+    <div id="version-info" style="font-size:12px; margin-bottom:8px; color:var(--text-dim);">確認中...</div>
+
+    <div class="modal-label" style="margin-top:16px;">環境チェック</div>
+    <div id="env-check" style="font-size:12px; margin-bottom:8px; color:var(--text-dim);">確認中...</div>
+    <button class="btn btn-secondary" onclick="testSaveChime()">🔔 保存音をテスト</button>
+
+    <button class="btn btn-secondary" onclick="closeSettings()">閉じる</button>
+  </div>
+</div>

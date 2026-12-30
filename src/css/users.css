@@ -1,0 +1,41 @@
+/* ユーザー一覧 */
+/* ユーザーリスト */
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.user-item:last-child { border-bottom: none; }
+.user-item-name {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-dim);
+  opacity: 0.9;
+}
+.active-user .user-item-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 1;
+}
+.user-item-badge {
+  font-size: 11px;
+  color: var(--accent);
+  background: rgba(200,255,87,0.12);
+  border: 1px solid var(--accent);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.user-item-del {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.4;
+  padding: 2px 4px;
+}
+.user-item-del:hover { opacity: 1; }

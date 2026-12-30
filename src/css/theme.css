@@ -1,0 +1,46 @@
+/* 配色（CSS変数）・ライトテーマ・全体の初期値 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono&display=swap');
+
+
+:root {
+  --bg: #111;
+  --surface: #1c1c1c;
+  --surface2: #272727;
+  --border: #333;
+  --accent: #c8ff57;
+  --text: #f0f0f0;
+  --text-dim: #777;
+  --danger: #ff5050;
+  --radius: 10px;
+  --btn-on-accent: #111;
+}
+
+/* ライトテーマ */
+body.theme-light {
+  --bg: #f0ede8;
+  --surface: #faf8f5;
+  --surface2: #ede9e3;
+  --border: #d8d2c8;
+  --accent: #2d6a4f;
+  --text: #1a1814;
+  --text-dim: #8a8278;
+  --danger: #c0392b;
+  --btn-on-accent: #fff;
+}
+
+/* ライトテーマ ボタン調整 */
+body.theme-light .btn-primary { color: #fff; }
+body.theme-light .btn-secondary { background: #e8e4dd; color: var(--text); }
+body.theme-light .btn-danger:hover { background: #fde8e6; color: var(--danger); }
+body.theme-light .btn-delete-receipt:hover { background: #fde8e6; }
+body.theme-light .period-btn.active { color: #fff; }
+body.theme-light .stat-type-btn.active-expense { background: #fff5f5; }
+body.theme-light .group-mode-btn.active { background: #fff; }
+body.theme-light .mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+body.theme-light .view-toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+body.theme-light .chart-type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+body.theme-light .manual-cat-opt.active { color: var(--accent); background: #e8f4ef; }
+body.theme-light .manual-mid-opt.active,
+body.theme-light .manual-small-opt.active { color: var(--accent); }
+.store-select-opt.kbd-focus { outline:1px solid var(--accent); outline-offset:-1px; }
+body.theme-light .store-select-opt.active { color: var(--accent); background: #e8f4ef; }

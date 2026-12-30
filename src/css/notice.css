@@ -1,0 +1,36 @@
+/* 画面下の通知・未入力の強調 */
+/* 画面下の通知（押しても反応がない理由・エラーを知らせる） */
+#app-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(8px);
+  width: calc(100% - 32px);
+  max-width: 448px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  z-index: 10002;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+}
+#app-notice.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+#app-notice.error { border-color: var(--danger); }
+#app-notice.error::before { content: '⚠️ '; }
+#app-notice.info::before  { content: 'ℹ️ '; }
+/* 未入力の欄を一瞬赤くする */
+.input-missing { border-color: var(--danger) !important; animation: input-missing-shake .3s; }
+@keyframes input-missing-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}

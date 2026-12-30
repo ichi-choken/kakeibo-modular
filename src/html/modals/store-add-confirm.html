@@ -1,0 +1,12 @@
+<!-- 手入力：店舗名の追加確認モーダル（似ている店舗名があれば候補から選ばせる） -->
+<div class="modal-overlay" id="store-add-confirm-modal" style="z-index:260;">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="_finishStoreAddConfirm(false)" aria-label="閉じる">✕</button>
+    <div class="modal-title" id="store-add-confirm-title">店舗名の追加確認</div>
+    <p id="store-add-confirm-text" style="font-size:13px;margin-bottom:10px;line-height:1.6;"></p>
+    <div id="store-add-confirm-list" role="radiogroup"
+      style="max-height:260px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;margin-bottom:4px;background:var(--surface2);"></div>
+    <button type="button" class="btn btn-primary" id="store-add-confirm-ok" onclick="_finishStoreAddConfirm(true)">決定</button>
+    <button type="button" class="btn btn-secondary" onclick="_finishStoreAddConfirm(false)">キャンセル</button>
+  </div>
+</div>

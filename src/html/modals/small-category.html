@@ -1,0 +1,23 @@
+<!-- 中カテゴリ追加/編集モーダル -->
+<div class="modal-overlay" id="add-middle-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('add-middle-modal')" aria-label="閉じる">✕</button>
+    <div class="modal-title" id="add-middle-title">＋ 中カテゴリ追加</div>
+    <div class="modal-label">中カテゴリ名</div>
+    <input type="text" id="add-middle-input" placeholder="例：乳製品">
+    <button class="btn btn-primary" onclick="saveMiddleCategory()">保存</button>
+    <button class="btn btn-secondary" onclick="closeModal('add-middle-modal')">キャンセル</button>
+  </div>
+</div>
+
+<!-- 小カテゴリ追加/編集モーダル -->
+<div class="modal-overlay" id="add-small-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('add-small-modal')" aria-label="閉じる">✕</button>
+    <div class="modal-title" id="add-small-title">＋ 小カテゴリ追加</div>
+    <div class="modal-label" id="add-small-parent-label">中カテゴリ：—</div>
+    <input type="text" id="add-small-input" placeholder="例：牛乳">
+    <button class="btn btn-primary" onclick="saveSmallCategory()">保存</button>
+    <button class="btn btn-secondary" onclick="closeModal('add-small-modal')">キャンセル</button>
+  </div>
+</div>

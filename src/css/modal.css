@@ -1,0 +1,59 @@
+/* モーダル共通 */
+/* 設定モーダル */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  position: relative; /* 右上の✕ボタンの基準 */
+}
+.modal-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--accent);
+}
+/* 直下のタイトルだけ✕ぶんの余白を空ける（エディタ類の入れ子タイトルは対象外） */
+.modal > .modal-title { padding-right: 34px; }
+/* 全モーダル共通：右上角の閉じるボタン */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1;
+  font-family: inherit;
+  cursor: pointer;
+  z-index: 2;
+}
+.modal-close:active {
+  background: var(--border);
+  color: var(--text);
+}
+.modal-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}

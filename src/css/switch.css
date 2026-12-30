@@ -1,0 +1,12 @@
+/* ON/OFF スイッチ */
+/* 設定のON/OFFスイッチ */
+.pref-switch-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; cursor:pointer; }
+.pref-switch-row .pref-switch-text { font-size:13px; color:var(--text); }
+.pref-switch-row .pref-switch-sub { display:block; font-size:11px; color:var(--text-dim); margin-top:2px; }
+.pref-switch { position:relative; flex-shrink:0; width:44px; height:24px; }
+.pref-switch input { opacity:0; width:0; height:0; position:absolute; }
+.pref-switch .slider { position:absolute; inset:0; background:var(--surface2); border:1px solid var(--border); border-radius:999px; transition:background .2s, border-color .2s; }
+.pref-switch .slider::before { content:''; position:absolute; left:2px; top:2px; width:18px; height:18px; border-radius:50%; background:var(--text-dim); transition:transform .2s, background .2s; }
+.pref-switch input:checked + .slider { background:var(--accent); border-color:var(--accent); }
+.pref-switch input:checked + .slider::before { transform:translateX(20px); background:#111; }
+body.theme-light .pref-switch input:checked + .slider::before { background:#fff; }

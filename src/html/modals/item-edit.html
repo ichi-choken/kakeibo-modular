@@ -1,0 +1,32 @@
+<!-- 商品編集モーダル -->
+<div class="modal-overlay" id="item-edit-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('item-edit-modal')" aria-label="閉じる">✕</button>
+    <div class="modal-title">✏️ 商品を編集</div>
+    <div class="modal-label">商品名</div>
+    <input type="text" id="edit-item-name" placeholder="商品名">
+    <div class="modal-label" id="edit-large-label" style="display:none;">大カテゴリ</div>
+    <select id="edit-item-large-cat" onchange="onLargeCategoryChange()" style="display:none;width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;color:var(--text);font-size:14px;font-family:inherit;outline:none;margin-bottom:2px;appearance:none;cursor:pointer;"></select>
+    <div class="modal-label">中カテゴリ</div>
+    <select id="edit-item-large" onchange="onMiddleCategoryChange()"></select>
+    <div class="modal-label">小カテゴリ</div>
+    <div id="small-cat-container">
+      <!-- カテゴリ定義あり → select、なし → input -->
+    </div>
+    <div style="display:flex;gap:8px;">
+      <div style="width:80px;flex-shrink:0;">
+        <div class="modal-label">個数</div>
+        <input type="number" id="edit-item-qty" min="1" step="1" value="1" inputmode="numeric">
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div class="modal-label">金額（合計）</div>
+        <input type="number" id="edit-item-price" placeholder="0">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="saveItemEdit()">保存</button>
+    <button class="btn btn-danger" onclick="deleteCurrentItem()">この商品を削除</button>
+    <button class="btn btn-secondary" onclick="closeModal('item-edit-modal')">キャンセル</button>
+  </div>
+</div>
+
+</div>

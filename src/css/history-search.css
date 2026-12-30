@@ -1,0 +1,146 @@
+/* 履歴の並べ替え・検索・一致箇所の色付け */
+/* 履歴ソート */
+.history-sort-bar {
+  display: flex;
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+.sort-btn {
+  flex: 1;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.sort-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* 商品名検索 */
+.history-search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  gap: 6px;
+}
+.history-search-bar input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+}
+.history-search-bar input::placeholder { color: var(--text-dim); }
+.history-search-clear {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  display: none;
+}
+.history-search-match {
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--surface2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-bottom: 8px;
+  display: none;
+}
+/* 収入のレシートカードだけ淡く色分け（支出は通常のカードのまま。検索の強調はこの後ろの定義が優先） */
+.history-item.entry-income {
+  background: linear-gradient(rgba(90,200,250,0.06), rgba(90,200,250,0.06)), var(--surface);
+  border-color: rgba(90,200,250,0.22);
+}
+.history-item.entry-mixed { box-shadow: inset 3px 0 0 rgba(90,200,250,0.35); }
+body.theme-light .history-item.entry-income  { background: #eff6f9; border-color: #d3e6ef; }
+body.theme-light .history-item.entry-mixed   { box-shadow: inset 3px 0 0 #a9d3e6; }
+.history-item-highlight {
+  background: rgba(200,255,87,0.18);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+/* 検索語の一致箇所に引くマーカー */
+mark.search-mark {
+  background: rgba(200,255,87,0.42);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+  font-weight: 700;
+}
+body.theme-light mark.search-mark { background: #ffe066; }
+/* 検索で一致したレシート（カレンダーの日別パネル）／一致しないレシートは暗く */
+.history-item.search-hit-item {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: rgba(200,255,87,0.07);
+}
+body.theme-light .history-item.search-hit-item { background: #eef6f1; }
+.history-item.search-dim { opacity: .35; }
+/* 店名の下に出す「一致した商品・項目」 */
+.search-hit-items {
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 4px;
+  line-height: 1.7;
+  word-break: break-all;
+}
+.search-hit-items .search-hit-line { display: block; }
+.search-hit-items .search-hit-sub { color: var(--text-dim); font-size: 11px; }
+/* レシート詳細：一致した商品の行をハイライト、一致しない行は暗く */
+.detail-item-row.search-hit-row {
+  background: rgba(200,255,87,0.08);
+  box-shadow: inset 3px 0 0 var(--accent);
+  border-radius: 6px;
+  padding-left: 10px;
+}
+body.theme-light .detail-item-row.search-hit-row { background: #eef6f1; }
+.detail-item-row.search-dim-row { opacity: .4; }
+/* 集計のカテゴリ別一覧から開いたレシート詳細：該当カテゴリの商品に色を付ける */
+.detail-item-row.cat-hit-row {
+  background: rgba(255,179,71,0.13);
+  box-shadow: inset 3px 0 0 #ffb347;
+  border-radius: 6px;
+  padding-left: 10px;
+}
+body.theme-light .detail-item-row.cat-hit-row { background: #fff3e0; box-shadow: inset 3px 0 0 #f08c00; }
+.detail-item-row.cat-dim-row { opacity: .5; }
+.cat-hit-legend {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--text-dim);
+  margin: 0 0 8px;
+}
+.cat-hit-swatch {
+  width: 12px; height: 12px; border-radius: 3px; flex: none;
+  background: rgba(255,179,71,0.35); box-shadow: inset 3px 0 0 #ffb347;
+}
+body.theme-light .cat-hit-swatch { background: #ffe0b2; box-shadow: inset 3px 0 0 #f08c00; }
+/* 支出レシートに入った収入の商品（ポイント利用など） */
+.detail-total-breakdown {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: right;
+  margin-top: 2px;
+}
+.income-item .detail-item-price, .income-item .item-price { color: var(--accent); }

@@ -1,0 +1,142 @@
+/* トースト類と，店舗名の確認候補 */
+/* 店舗名追加の確認モーダル：候補の一覧選択 */
+.store-cand-opt { display:flex; align-items:center; gap:10px; margin:0; }
+.store-cand-opt input[type="radio"] { accent-color: var(--accent); width:18px; height:18px; margin:0; flex-shrink:0; }
+.store-cand-opt .store-cand-sub { font-size:11px; color:var(--text-dim); font-weight:400; margin-left:auto; flex-shrink:0; }
+body.theme-light .store-cand-opt.active { color: var(--accent); background: #e8f4ef; }
+body.theme-light .recategorize-btn { background: var(--surface2); border-color: var(--border); color: var(--text-dim); }
+body.theme-light .split-toggle::after { background: #fff; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* カメラ起動時ユーザー名トースト */
+#user-toast {
+  position: fixed;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 24px;
+  white-space: nowrap;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  transition: opacity 0.2s, transform 0.2s;
+}
+#user-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 自動保存カウントダウン。タップで停止できるよう pointer-events を有効にする */
+#autosave-toast {
+  position: fixed;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  width: calc(100% - 32px);
+  max-width: 420px;
+  box-sizing: border-box;
+  background: #1f2933;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.18);
+  font-size: 13px;
+  line-height: 1.5;
+  font-family: 'Noto Sans JP', sans-serif;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transition: opacity 0.2s, transform 0.2s;
+}
+#autosave-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+#autosave-toast .autosave-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+#autosave-toast .autosave-count {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* 初期セットアップの案内。モーダルより手前に出すが、
+   pointer-events: none にして下のユーザー追加・APIキー入力の操作を妨げない */
+#onboard-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  width: calc(100% - 32px);
+  max-width: 420px;
+  box-sizing: border-box;
+  background: #1f2933;
+  color: #fff;
+  border: 1px solid var(--accent);
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: 'Noto Sans JP', sans-serif;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 10001;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+  transition: opacity 0.2s, transform 0.2s;
+}
+#onboard-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.api-key-get-box {
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: var(--surface2);
+}
+.api-key-get-head { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.api-key-get-sub  { font-size: 12px; color: var(--text-dim); line-height: 1.6; margin-bottom: 10px; }
+.api-key-get-link {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+#onboard-toast .onboard-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 110px;
+}

@@ -1,0 +1,53 @@
+<!-- レシート編集モーダル -->
+<div class="modal-overlay" id="receipt-edit-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('receipt-edit-modal')" aria-label="閉じる">✕</button>
+    <div class="modal-title">✏️ レシート情報を編集</div>
+    <!-- 通常：店舗名（追加タブと同じ「一覧から選択 / 追加」） -->
+    <div id="edit-store-text-row">
+      <div class="modal-label" style="margin-bottom:4px;">店舗名</div>
+      <!-- 選択モード -->
+      <div id="edit-store-select-wrap" style="position:relative;">
+        <div style="display:flex;align-items:center;
+                 background:var(--surface2);border:1px solid var(--border);border-radius:6px;">
+          <input type="text" id="edit-store-search-input" placeholder="店舗を選択"
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+            enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="edit-store-select-list"
+            onfocus="openStoreDropdown('edit')" oninput="onStoreSearchInput('edit')" onkeydown="onStoreSearchKeydown(event,'edit')" onblur="onStoreSearchBlur('edit')"
+            style="flex:1;min-width:0;background:transparent;border:none;outline:none;
+                   padding:10px 12px;color:var(--text);font-size:16px;font-family:inherit;">
+          <span id="edit-store-select-arrow" onmousedown="event.preventDefault()" onclick="toggleStoreDropdown('edit')"
+            style="flex-shrink:0;padding:10px 12px;font-size:12px;color:var(--text-dim);cursor:pointer;">▼</span>
+          <button type="button" class="store-add-inline-btn" onmousedown="event.preventDefault()" onclick="addStoreFromButton('edit')" title="入力した店名を店舗一覧に追加">追加</button>
+        </div>
+        <div id="edit-store-select-list" style="display:none;position:absolute;top:100%;left:0;right:0;
+             background:var(--surface2);border:1px solid var(--border);border-radius:6px;
+             margin-top:4px;z-index:102;overflow-y:auto;max-height:200px;">
+        </div>
+      </div>
+      <div id="edit-store-add-msg" style="display:none;font-size:12px;margin-top:4px;"></div>
+      <!-- 追加モード（旧UI。今は使わず非表示のまま。新しい店名は選択欄で Enter して追加する） -->
+      <div id="edit-store-input-wrap" style="display:none;">
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="edit-store-text" placeholder="追加する店舗名を入力"
+            enterkeyhint="done"
+            onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();confirmStoreAdd('edit');}"
+            style="flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;color:var(--text);font-size:16px;outline:none;">
+          <button type="button" onclick="confirmStoreAdd('edit')"
+            style="flex-shrink:0;padding:0 14px;font-size:13px;border-radius:6px;border:1px solid var(--accent);background:none;color:var(--accent);font-family:inherit;cursor:pointer;font-weight:700;">追加</button>
+        </div>
+      </div>
+    </div>
+    <!-- 収入：カテゴリ選択 -->
+    <div id="edit-income-cat-row" style="display:none;">
+      <div class="modal-label">収入カテゴリ</div>
+      <select id="edit-income-cat-select" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;color:var(--text);font-size:14px;font-family:inherit;outline:none;appearance:none;cursor:pointer;"></select>
+    </div>
+    <div class="modal-label">日付</div>
+    <input type="date" id="edit-date-input">
+    <div class="modal-label">購入時刻（任意）</div>
+    <input type="time" id="edit-time-input">
+    <button class="btn btn-primary" onclick="saveReceiptEdit()">保存</button>
+    <button class="btn btn-secondary" onclick="closeModal('receipt-edit-modal')">キャンセル</button>
+  </div>
+</div>

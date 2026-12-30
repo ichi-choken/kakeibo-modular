@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家計簿</title>
+<!-- @style ../css/main.css -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<!-- @include ./header.html -->
+<!-- @include ./modals/user.html -->
+<!-- @include ./modals/delete-auth.html -->
+<!-- @include ./modals/wipe-confirm.html -->
+<!-- @include ./modals/store-add-confirm.html -->
+<!-- @include ./modals/delete-lock.html -->
+<!-- @include ./tabs/upload.html -->
+<!-- @include ./tabs/history.html -->
+<!-- @include ./tabs/stats.html -->
+<!-- @include ./modals/receipt-edit.html -->
+<!-- @include ./modals/item-edit.html -->
+<!-- @include ./modals/settings.html -->
+<!-- @include ./modals/income-category.html -->
+<!-- @include ./modals/category-editor.html -->
+<!-- @include ./modals/store-editor.html -->
+<!-- @include ./modals/small-category.html -->
+
+<!-- 初回起動時に「ダミー」ユーザーへ読み込むお試しデータ（愛知県・2026年の1年分） -->
+<script type="application/json" id="dummy-seed-data"><!-- @json ../data/dummy-seed.json --></script>
+
+<!-- ボトムナビゲーション タブ -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('upload')">📷 追加</div>
+  <div class="tab" onclick="switchTab('history')">📋 履歴</div>
+  <div class="tab" onclick="switchTab('stats')">📊 集計</div>
+</div>
+
+<!-- @script ../js/main.js -->
+</body>
+</html>

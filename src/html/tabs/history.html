@@ -1,0 +1,96 @@
+<!-- 履歴タブ -->
+<div id="tab-history" class="tab-content">
+  <!-- 一覧ビュー -->
+  <div id="history-list-view">
+    <div class="section">
+      <!-- ビュー切り替え -->
+      <div class="history-view-toggle">
+        <button class="view-toggle-btn active" id="view-btn-cal" onclick="switchHistoryView('cal')">📅 カレンダー</button>
+        <button class="view-toggle-btn" id="view-btn-list" onclick="switchHistoryView('list')">☰ リスト</button>
+      </div>
+
+      <!-- 検索（店名・商品名・日付など。カレンダー・リスト共通） -->
+      <div class="history-search-bar">
+        <span style="color:var(--text-dim);font-size:14px;">🔍</span>
+        <input type="text" id="history-search-input" placeholder="店名・商品名・日付などで検索…"
+          oninput="onHistorySearchInput()" autocomplete="off" autocorrect="off" spellcheck="false">
+        <button class="history-search-clear" id="history-search-clear" onclick="clearHistorySearch()">✕</button>
+      </div>
+      <div class="history-search-match" id="history-search-match"></div>
+
+      <!-- リストビュー本体 -->
+      <div id="history-list-body" style="display:none;">
+        <div class="history-sort-bar">
+        <button class="sort-btn active" id="sort-added" onclick="setHistorySort('added')">追加順</button>
+        <button class="sort-btn" id="sort-date-desc" onclick="setHistorySort('date-desc')">日付新しい順</button>
+        <button class="sort-btn" id="sort-date-asc" onclick="setHistorySort('date-asc')">日付古い順</button>
+      </div>
+
+      <!-- 一括再カテゴライズ -->
+      <div id="bulk-recat-bar" style="margin-bottom:10px;">
+        <button id="bulk-recat-btn" onclick="startBulkRecategorize()"
+          style="width:100%;padding:9px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text-dim);font-size:13px;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+          🔄 全件まとめて再カテゴライズ
+        </button>
+        <div id="bulk-recat-progress" style="display:none;margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span id="bulk-recat-label" style="font-size:12px;color:var(--text-dim);">準備中...</span>
+            <button onclick="cancelBulkRecategorize()"
+              style="background:none;border:1px solid var(--border);color:var(--text-dim);font-size:11px;padding:2px 8px;border-radius:5px;cursor:pointer;font-family:inherit;">
+              キャンセル
+            </button>
+          </div>
+          <div style="background:var(--surface2);border-radius:4px;height:6px;overflow:hidden;border:1px solid var(--border);">
+            <div id="bulk-recat-bar-fill" style="height:100%;background:var(--accent);width:0%;transition:width 0.3s;border-radius:4px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="history-list" id="history-list"></ul>
+      </div><!-- /#history-list-body -->
+
+      <!-- カレンダービュー本体 -->
+      <div id="history-cal-body">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="calChangeMonth(-1)">‹</button>
+          <span class="cal-month-label" id="cal-month-label">—</span>
+          <button class="cal-nav-btn" onclick="calChangeMonth(+1)">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div id="cal-day-panel" style="display:none;"></div>
+      </div>
+
+    </div>
+  </div>
+  <!-- 詳細ビュー -->
+  <div id="history-detail-view" style="display:none;">
+    <div class="detail-header">
+      <button class="back-btn" onclick="backFromDetail()">← 戻る</button>
+      <div class="detail-title-block">
+        <div class="detail-store" id="detail-store">—</div>
+        <span id="detail-store-brand" style="display:none;font-size:10px;color:var(--text-dim);background:var(--surface2);padding:1px 8px;border-radius:8px;margin-top:2px;display:none;"></span>
+        <div class="detail-date" id="detail-date">—</div>
+      </div>
+    </div>
+    <div class="detail-total-bar">
+      <span>合計金額</span>
+      <span class="detail-total-amount" id="detail-total">¥—</span>
+    </div>
+    <div class="detail-actions">
+      <button class="btn-edit" onclick="openReceiptEditModal()">✏️ 店舗名・日付を編集</button>
+      <button class="btn-delete-receipt" onclick="deleteCurrentReceipt()">🗑 削除</button>
+    </div>
+    <div class="split-bar" id="split-bar-history">
+      <span class="split-bar-label">割り勘</span>
+      <div class="split-toggle" id="split-toggle-history" onclick="toggleSplit('history')"></div>
+      <div class="split-count-wrap hidden" id="split-count-wrap-history">
+        <button type="button" class="split-count-btn" data-hold-repeat onclick="changeSplitCount('history', -1)">−</button>
+        <span class="split-count-val" id="split-count-val-history">2</span>
+        <span class="split-count-unit">人</span>
+        <button type="button" class="split-count-btn" data-hold-repeat onclick="changeSplitCount('history', +1)">＋</button>
+      </div>
+    </div>
+    <div class="detail-items" id="detail-items"></div>
+    <button class="detail-add-item-btn" onclick="addItemsToCurrentReceipt()">＋ 商品を追加</button>
+  </div>
+</div>

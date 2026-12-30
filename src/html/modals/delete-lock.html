@@ -1,0 +1,30 @@
+<!-- ユーザー削除ロック：設定モーダル -->
+<div class="modal-overlay" id="delete-lock-modal">
+  <div class="modal">
+    <button type="button" class="modal-close" onclick="closeModal('delete-lock-modal')" aria-label="閉じる">✕</button>
+    <div class="modal-title">🔒 ユーザー削除ロック</div>
+    <p style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">
+      ユーザー削除は取り消せないため、実行前に本人確認を求めます。
+    </p>
+    <div id="delete-lock-current" style="font-size:13px;margin-bottom:14px;"></div>
+
+    <div id="delete-lock-bio-section" style="display:none;">
+      <button class="btn btn-secondary" onclick="registerDeleteBiometric()">👆 生体認証を登録する</button>
+    </div>
+    <div id="delete-lock-bio-unavailable" style="font-size:12px;color:var(--text-dim);margin-bottom:10px;display:none;"></div>
+
+    <div id="delete-lock-form">
+      <div class="modal-label">新しい削除用パスワード</div>
+      <input type="password" id="delete-lock-new" name="delete-lock-pin"
+             autocomplete="off" placeholder="4文字以上" aria-label="新しい削除用パスワード">
+      <div class="modal-label" style="margin-top:10px;">確認のため再入力</div>
+      <input type="password" id="delete-lock-new2" name="delete-lock-pin-confirm"
+             autocomplete="off" placeholder="もう一度入力" aria-label="パスワード再入力">
+      <button type="button" class="btn btn-primary" onclick="saveDeleteLockPassword()">🔑 パスワードを設定</button>
+    </div>
+
+    <button class="btn btn-secondary" onclick="clearDeleteLock()">ロックを解除（無効化）</button>
+    <div id="delete-lock-msg" style="font-size:12px;min-height:16px;margin-top:8px;"></div>
+    <button class="btn btn-secondary" onclick="closeModal('delete-lock-modal')">閉じる</button>
+  </div>
+</div>

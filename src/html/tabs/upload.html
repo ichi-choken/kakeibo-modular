@@ -1,0 +1,86 @@
+<!-- アップロードタブ -->
+<div id="tab-upload" class="tab-content active">
+  <div class="section">
+
+    <div class="card">
+      <div class="card-title">レシート画像</div>
+
+      <!-- モード切り替え -->
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="mode-single" onclick="setMode('single')">📄 通常（1枚）</button>
+        <button class="mode-btn" id="mode-multi" onclick="setMode('multi')">📋 分割（複数枚）</button>
+      </div>
+
+      <!-- 通常モード -->
+      <div id="single-mode-ui">
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" accept="image/*" capture="environment" id="file-input" onchange="onFileSelected(event)">
+          <div class="upload-icon">📄</div>
+          <div class="upload-label">タップして撮影</div>
+          <div class="upload-sublabel">長押しでファイルから選択／JPG・PNG対応</div>
+          <div class="scan-lock-msg" id="scan-lock-msg"></div>
+        </div>
+        <!-- 長押し時に使う「ファイルから選択」用（capture なし＝カメラを起動しない） -->
+        <input type="file" accept="image/*" id="file-input-gallery" style="display:none;" onchange="onFileSelected(event)">
+        <img id="preview-img" alt="プレビュー">
+      </div>
+
+      <!-- 分割モード -->
+      <div id="multi-mode-ui" style="display:none;">
+        <div class="multi-preview" id="multi-preview"></div>
+      </div>
+    </div>
+
+    <!-- 分割モードのみ解析ボタンを表示（通常モードは画像選択後に自動解析） -->
+    <button class="btn btn-primary" id="analyze-btn" onclick="analyzeReceipt()" disabled style="display:none;">
+      解析する
+    </button>
+
+    <!-- ステータス -->
+    <div class="status loading" id="status-loading" style="display:none;">
+      <div class="spinner"></div>
+      <span>Geminiで解析中...</span>
+    </div>
+    <div class="status error" id="status-error" style="display:none;">
+      <span id="status-error-msg"></span>
+      <button id="retry-btn" onclick="analyzeReceipt()" style="display:none;margin-top:10px;width:100%;padding:9px;border-radius:8px;border:1px solid var(--danger);background:transparent;color:var(--danger);font-size:13px;font-family:inherit;cursor:pointer;font-weight:700;">🔄 同じ写真で再スキャン</button>
+    </div>
+    <div class="status success" id="status-success" style="display:none;"></div>
+
+    <!-- 解析結果プレビュー -->
+    <div id="result-preview">
+      <div class="card">
+        <div class="result-header">
+          <div>
+            <div class="result-store" id="res-store">—</div>
+            <span id="res-store-brand" style="display:none;font-size:11px;color:var(--text-dim);background:var(--surface2);padding:2px 8px;border-radius:10px;margin-top:3px;"></span>
+          </div>
+          <div class="result-date" id="res-date">—</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div class="result-total" id="res-total" style="margin-bottom:0;">¥—</div>
+          <button onclick="openPreviewReceiptEdit()" style="background:none;border:1px solid var(--border);color:var(--text-dim);font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit;">✏️ 店舗・日付</button>
+        </div>
+        <!-- 割り勘（保存するレシートに split_enabled / split_count を付ける） -->
+        <div class="split-bar manual-split-bar" id="split-bar-scan">
+          <span class="split-bar-label">割り勘</span>
+          <div class="split-toggle" id="split-toggle-scan" onclick="toggleScanSplit()"></div>
+          <div class="split-count-wrap hidden" id="split-count-wrap-scan">
+            <button type="button" class="split-count-btn" data-hold-repeat onclick="changeScanSplitCount(-1)">−</button>
+            <span class="split-count-val" id="split-count-val-scan">2</span>
+            <span class="split-count-unit">人</span>
+            <button type="button" class="split-count-btn" data-hold-repeat onclick="changeScanSplitCount(+1)">＋</button>
+          </div>
+          <span class="manual-split-share" id="scan-split-share"></span>
+        </div>
+        <ul class="item-list" id="res-items"></ul>
+        <button onclick="openPreviewAddItem()" style="width:100%;margin-top:10px;background:none;border:1px dashed var(--border);color:var(--text-dim);font-size:12px;padding:8px;border-radius:6px;cursor:pointer;font-family:inherit;">＋ 商品を追加</button>
+      </div>
+      <button class="btn btn-primary" onclick="saveReceipt()">💾 保存する</button>
+      <button class="btn btn-secondary" onclick="resetUpload()">やり直す</button>
+    </div>
+
+  </div>
+
+  <!-- @include ./manual-entry.html -->
+</div>
